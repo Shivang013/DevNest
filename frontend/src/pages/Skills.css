@@ -1,0 +1,191 @@
+.skill-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skill-error button,
+.skill-empty > button {
+  border: 0;
+  background: transparent;
+  color: var(--info-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.skill-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 4px;
+}
+
+.skill-tools .project-filters {
+  margin-bottom: 14px;
+}
+
+.skill-search input {
+  width: min(250px, 30vw);
+  min-height: 39px;
+  padding: 0 11px;
+  border: 1px solid var(--accent-border);
+  border-radius: 7px;
+  outline: 0;
+  background: var(--accent-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+
+.skill-search .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.skill-search input:focus {
+  border-color: var(--accent-border);
+}
+
+.skill-stat--active strong {
+  color: var(--warning-text) !important;
+}
+
+.skill-stat--mastered strong {
+  color: var(--success-text) !important;
+}
+
+.skill-stat--average strong {
+  color: var(--info-text) !important;
+}
+
+.skill-card {
+  display: flex;
+  min-height: 225px;
+  flex-direction: column;
+}
+
+.skill-status {
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--info-text);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.skill-status--learning,
+.skill-status--practicing {
+  border-color: var(--warning-border);
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.skill-status--mastered {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.skill-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.skill-meta span {
+  padding: 4px 7px;
+  border: 1px solid var(--accent-border);
+  border-radius: 5px;
+  color: var(--text-secondary);
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.skill-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.skill-progress-heading strong {
+  color: var(--info-text);
+}
+
+.skill-progress-track {
+  height: 6px;
+  overflow: hidden;
+  margin-top: 7px;
+  border-radius: 99px;
+  background: var(--accent-soft);
+}
+
+.skill-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+}
+
+.skill-notes {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 13px 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.skill-resource-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-top: auto;
+  padding-top: 13px;
+  color: var(--info-text);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.skill-resource-link:hover {
+  color: var(--info-text);
+}
+
+.skill-progress-field strong {
+  float: right;
+  color: var(--info-text);
+}
+
+.skill-progress-field input {
+  padding: 0;
+  accent-color: var(--accent-border);
+}
+
+@media (max-width: 760px) {
+  .skill-tools {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .skill-search input {
+    width: 100%;
+  }
+}

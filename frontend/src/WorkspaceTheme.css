@@ -1,0 +1,455 @@
+.app-shell--workspace {
+  background: var(--app-bg);
+  color: var(--text);
+}
+
+.app-shell--workspace .sidebar {
+  width: 272px;
+  min-width: 272px;
+  flex: 0 0 272px;
+  gap: 18px;
+  padding: 18px 14px;
+  border-right-color: var(--border);
+  background: var(--sidebar-bg);
+}
+
+.app-shell--workspace .brand {
+  min-height: 34px;
+  gap: 10px;
+  padding: 0 6px;
+  margin: 0;
+}
+
+.app-shell--workspace .brand-mark {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.app-shell--workspace .brand-copy h1 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.app-shell--workspace .sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.app-shell--workspace .nav-heading {
+  padding: 0 12px 6px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.app-shell--workspace .nav-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-shell--workspace .nav-item {
+  min-height: 42px;
+  gap: 12px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.app-shell--workspace .nav-item:hover {
+  background: var(--surface);
+}
+
+.app-shell--workspace .nav-item--active,
+.app-shell--workspace .nav-item--active:hover {
+  background: var(--text);
+  color: var(--app-bg);
+}
+
+.app-shell--workspace .nav-item--active > svg,
+.app-shell--workspace .nav-item--active .nav-icon-tile {
+  color: var(--app-bg);
+}
+
+.app-shell--workspace .nav-indicator {
+  display: none;
+}
+
+.app-shell--workspace .nav-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.app-shell--workspace .nav-icon-tile {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--text-muted);
+}
+
+.app-shell--workspace .nav-item--active .nav-icon-tile {
+  border-color: color-mix(in srgb, var(--app-bg) 15%, var(--text));
+  background: color-mix(in srgb, var(--app-bg) 10%, var(--text));
+}
+
+.app-shell--workspace .sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 0;
+}
+
+.app-shell--workspace .sidebar-focus-button {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 700;
+}
+
+.app-shell--workspace .sidebar-focus-button:hover {
+  filter: brightness(1.05);
+}
+
+.app-shell--workspace .theme-toggle {
+  min-height: 38px;
+  border-radius: 10px;
+}
+
+.app-shell--workspace .sidebar-account {
+  min-width: 0;
+  gap: 8px;
+  padding: 10px 6px;
+  border-top-color: var(--border);
+}
+
+.app-shell--workspace .sidebar-account-avatar {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-color: var(--border);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.app-shell--workspace .sidebar-account-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.app-shell--workspace .sidebar-account-copy strong,
+.app-shell--workspace .sidebar-account-copy span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-shell--workspace .sidebar-account-copy strong {
+  font-size: 13px;
+}
+
+.app-shell--workspace .sidebar-account-copy span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.app-shell--workspace .sidebar-settings,
+.app-shell--workspace .sidebar-logout {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.app-shell--workspace .sidebar-settings:hover,
+.app-shell--workspace .sidebar-logout:hover {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.app-shell--workspace .sidebar-settings[aria-current='page'] {
+  color: var(--accent);
+}
+
+.app-shell--workspace .collapse-button {
+  min-height: 30px;
+  justify-content: center;
+  border-color: transparent;
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+
+.app-shell--workspace .dashboard {
+  max-width: 1580px;
+}
+
+.app-shell--workspace .eyebrow {
+  color: var(--accent-text);
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+}
+
+.app-shell--workspace .workspace-page-header h1,
+.app-shell--workspace .project-page-header h1,
+.app-shell--workspace .career-page-header h1,
+.app-shell--workspace .dsa-page-title-group h1,
+.app-shell--workspace .habits-title {
+  color: var(--text);
+  font-size: clamp(36px, 4vw, 48px);
+  font-weight: 760;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.app-shell--workspace .workspace-page-header > div > p:last-child,
+.app-shell--workspace .project-page-header > div > p:last-child,
+.app-shell--workspace .career-page-subtitle,
+.app-shell--workspace .dsa-page-title-group > div > p:last-child,
+.app-shell--workspace .habits-subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.app-shell--workspace .workspace-page-header,
+.app-shell--workspace .project-page-header,
+.app-shell--workspace .career-page-header,
+.app-shell--workspace .dsa-page-header,
+.app-shell--workspace .habits-header {
+  margin-bottom: 30px;
+}
+
+.app-shell--workspace .workspace-task,
+.app-shell--workspace .project-card,
+.app-shell--workspace .career-card,
+.app-shell--workspace .subject-card,
+.app-shell--workspace .subject-detail-panel,
+.app-shell--workspace .workspace-empty,
+.app-shell--workspace .project-empty,
+.app-shell--workspace .career-empty,
+.app-shell--workspace .settings-panel,
+.app-shell--workspace .analytics-panel,
+.app-shell--workspace .analytics-kpi,
+.app-shell--workspace .dsa-stat-card,
+.app-shell--workspace .dsa-overall-progress,
+.app-shell--workspace .dsa-difficulty-overview,
+.app-shell--workspace .dsa-topic-sidebar,
+.app-shell--workspace .dsa-problem-panel,
+.app-shell--workspace .habits-checklist,
+.app-shell--workspace .habit-row,
+.app-shell--workspace .habit-stat-card,
+.app-shell--workspace .project-stats article,
+.app-shell--workspace .career-stat-card {
+  border-color: var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.app-shell--workspace .workspace-task:hover,
+.app-shell--workspace .project-card:hover,
+.app-shell--workspace .career-card:hover,
+.app-shell--workspace .subject-card:hover,
+.app-shell--workspace .habit-row:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-raised);
+}
+
+.app-shell--workspace .subject-card.is-selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  box-shadow: inset 2px 0 var(--accent);
+}
+
+.app-shell--workspace .workspace-create-tile {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 210px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 22px;
+  padding: 20px;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
+  border-radius: 18px;
+  background: var(--hero-bg);
+  color: var(--text);
+  text-align: left;
+  transition: border-color 150ms ease, filter 150ms ease;
+}
+
+.app-shell--workspace .workspace-create-tile:hover {
+  border-color: var(--accent);
+  filter: brightness(1.08);
+}
+
+.app-shell--workspace .workspace-create-tile-icon {
+  display: grid;
+  width: 84px;
+  height: 84px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--app-bg);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 35%);
+  color: var(--text);
+  transform: rotate(-4deg);
+}
+
+.app-shell--workspace .workspace-create-tile-icon svg {
+  width: 36px;
+  height: 36px;
+  stroke-width: 2.5;
+}
+
+.app-shell--workspace .workspace-create-tile-copy {
+  display: grid;
+  gap: 7px;
+}
+
+.app-shell--workspace .workspace-create-tile-copy strong {
+  color: var(--text);
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.app-shell--workspace .workspace-create-tile-copy small {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.app-shell--workspace .workspace-create-tile--compact {
+  min-height: 96px;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 14px;
+}
+
+.app-shell--workspace .workspace-create-tile--compact .workspace-create-tile-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+}
+
+.app-shell--workspace .workspace-create-tile--compact .workspace-create-tile-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.app-shell--workspace .workspace-create-tile--compact .workspace-create-tile-copy {
+  gap: 4px;
+}
+
+.app-shell--workspace .workspace-create-tile--compact .workspace-create-tile-copy strong {
+  font-size: 16px;
+  line-height: 1.15;
+}
+
+.app-shell--workspace .workspace-create-tile--compact .workspace-create-tile-copy small {
+  font-size: 11px;
+}
+
+.app-shell--workspace .workspace-add-button > svg,
+.app-shell--workspace .project-add-button > svg,
+.app-shell--workspace .project-primary > svg,
+.app-shell--workspace .career-header-button > svg,
+.app-shell--workspace .habits-primary-button > svg {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent-contrast) 18%, transparent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--accent-contrast) 8%, var(--accent));
+  color: var(--accent-contrast);
+}
+
+@media (min-width: 861px) {
+  .app-shell--workspace .sidebar.sidebar--collapsed {
+    width: 82px;
+    min-width: 82px;
+    flex-basis: 82px;
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .app-shell--workspace .sidebar--collapsed .brand,
+  .app-shell--workspace .sidebar--collapsed .nav-item {
+    justify-content: center;
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 1280px) {
+  .app-shell--workspace .sidebar {
+    width: 248px;
+    min-width: 248px;
+    flex-basis: 248px;
+  }
+}
+
+@media (max-width: 860px) {
+  .app-shell--workspace .sidebar {
+    display: none;
+  }
+
+  .app-shell--workspace .workspace-page-header h1,
+  .app-shell--workspace .project-page-header h1,
+  .app-shell--workspace .career-page-header h1,
+  .app-shell--workspace .dsa-page-title-group h1,
+  .app-shell--workspace .habits-title {
+    font-size: clamp(34px, 8vw, 42px);
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell--workspace .workspace-create-tile {
+    min-height: 175px;
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell--workspace .workspace-create-tile {
+    transition: none;
+  }
+}
