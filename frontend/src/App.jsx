@@ -48,7 +48,7 @@ function App() {
       : 'dark',
   )
 
-  const resetToken = new URLSearchParams(window.location.search).get('resetToken')
+  const resetToken = null
 
   // Apply theme
   useEffect(() => {
@@ -221,7 +221,7 @@ function App() {
   if (authStatus !== 'authenticated' || resetToken) {
     return (
       <AuthPage
-        initialMode={resetToken ? 'reset' : 'login'}
+        initialMode="login"
         resetToken={resetToken}
         theme={theme}
         onToggleTheme={toggleTheme}
