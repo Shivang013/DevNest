@@ -5,7 +5,7 @@ export class ApiError extends Error {
     this.status = status
   }
 }
-
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
 export async function apiRequest(
   path,
   options = {},
@@ -18,7 +18,11 @@ export async function apiRequest(
 ) {
   let response
   try {
-    response = await fetch(path, {
+    const requestUrl = /^https?:\/\//i.test(path)
+  ? path
+  : `${API_BASE_URL}${path.startsWith('/') ? '' : '/'}${path}`
+
+response = await fetch(requestUrl, {
       ...options,
       credentials: 'include',
       headers: {
