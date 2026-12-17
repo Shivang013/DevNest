@@ -1,4 +1,4 @@
-const path = require('node:path')
+
 const express = require('express')
 const cookieParser = require('cookie-parser')
 const helmet = require('helmet')
@@ -19,7 +19,54 @@ const { AppError } = require('./utils/errors')
 
 const app = express()
 app.disable('x-powered-by')
+
 if (config.trustProxy) app.set('trust proxy', 1)
+
+const frontendOrigin = new URL(config.frontendUrl).origin
+
+// CORS: allow the deployed frontend and local development frontend.
+app.use((request, response, next) => {
+  const origin = request.get('origin')
+
+  if (origin) {
+    let requestOrigin
+
+    try {
+      requestOrigin = new URL(origin).origin
+    } catch {
+      return next(new AppError(403, 'Request origin is not allowed.'))
+    }
+
+    const allowedOrigins = new Set([
+      frontendOrigin,
+      'http://localhost:5173',
+      'http://127.0.0.1:5173',
+    ])
+
+    if (!allowedOrigins.has(requestOrigin)) {
+      return next(new AppError(403, 'Request origin is not allowed.'))
+    }
+
+    response.setHeader('Access-Control-Allow-Origin', requestOrigin)
+    response.setHeader('Access-Control-Allow-Credentials', 'true')
+    response.setHeader('Vary', 'Origin')
+  }
+
+  response.setHeader(
+    'Access-Control-Allow-Methods',
+    'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+  )
+  response.setHeader(
+    'Access-Control-Allow-Headers',
+    'Content-Type, Authorization',
+  )
+
+  if (request.method === 'OPTIONS') {
+    return response.sendStatus(204)
+  }
+
+  return next()
+})
 
 app.use(helmet({
   contentSecurityPolicy: config.nodeEnv === 'production'
@@ -40,41 +87,39 @@ app.use(helmet({
       }
     : false,
 }))
+
 app.use(express.json({ limit: '2mb' }))
 app.use(cookieParser())
 
+// Validate origins for state-changing requests.
 app.use((request, response, next) => {
   if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method) && request.get('origin')) {
     let requestOrigin
+
     try {
       requestOrigin = new URL(request.get('origin')).origin
     } catch {
       return next(new AppError(403, 'Request origin is not allowed.'))
     }
-    const frontend = new URL(config.frontendUrl)
-    const allowedOrigins = new Set([frontend.origin])
-    const host = request.get('host')
-    if (host) allowedOrigins.add(`${request.protocol}://${host}`)
-    if (
-      config.nodeEnv !== 'production'
-      && ['localhost', '127.0.0.1'].includes(frontend.hostname)
-    ) {
-      const localHost = frontend.hostname === 'localhost' ? '127.0.0.1' : 'localhost'
-      const alias = new URL(frontend)
-      alias.hostname = localHost
-      allowedOrigins.add(alias.origin)
-    }
+
+    const allowedOrigins = new Set([
+      frontendOrigin,
+      'http://localhost:5173',
+      'http://127.0.0.1:5173',
+    ])
 
     if (!allowedOrigins.has(requestOrigin)) {
       return next(new AppError(403, 'Request origin is not allowed.'))
     }
   }
+
   return next()
 })
 
 app.get('/api/health', (request, response) => {
   response.json({ status: 'ok' })
 })
+
 app.use('/api/auth', authRoutes)
 app.use('/api/workspace', requireAuth, workspaceRoutes)
 app.use('/api/habits', requireAuth, habitRoutes)
@@ -85,16 +130,7 @@ app.use('/api/applications', requireAuth, applicationRoutes)
 app.use('/api/projects', requireAuth, projectRoutes)
 app.use('/api/subjects', requireAuth, subjectRoutes)
 app.use('/api/skills', requireAuth, skillRoutes)
-if (config.nodeEnv === 'production') {
-  const clientDist = path.resolve(__dirname, '..', 'client', 'dist')
-  app.use(express.static(clientDist))
-  app.use((request, response, next) => {
-    if (request.method !== 'GET' || request.path.startsWith('/api')) return next()
-    response.sendFile(path.join(clientDist, 'index.html'), (error) => {
-      if (error) next(error)
-    })
-  })
-}
+
 app.use(notFound)
 app.use(errorHandler)
 

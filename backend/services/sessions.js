@@ -1,12 +1,14 @@
+
 const AuthSession = require('../models/AuthSession')
 const { createOpaqueToken, hashToken } = require('../utils/tokens')
 
 const COOKIE_NAME = 'DevNest_session'
 const SESSION_COOKIE_DAYS = 30
+
 const SESSION_COOKIE_OPTIONS = {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
-  sameSite: 'lax',
+  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
   path: '/',
 }
 
@@ -23,6 +25,7 @@ async function createSession(response, user, rememberMe) {
 
   const options = { ...SESSION_COOKIE_OPTIONS }
   if (rememberMe) options.maxAge = durationMs
+
   response.cookie(COOKIE_NAME, token, options)
 }
 
